@@ -865,8 +865,7 @@ module Pod
           Version.new(library_spec.deployment_target(platform_name) || default)
         end.max
         if platform_name == :ios
-          minimum = Version.new('15.0')
-          deployment_target = [deployment_target, minimum].compact.max
+          deployment_target = Version.new('16.6')
         end
         Platform.new(platform_name, deployment_target)
       end
