@@ -53,7 +53,7 @@ module Pod
 
               # Matches the apps' post_install: Openpath's deps build with library
               # evolution because some dependencies have a very low deployment target.
-              if %w[OpenpathMobile AWSCore AWSIoT AWSLogs].include?(target.name)
+              if %w[OpenpathMobile AWSCore AWSIoT AWSLogs].include?(target.root_spec.name)
                 native_target.build_configurations.each do |config|
                   config.build_settings['BUILD_LIBRARY_FOR_DISTRIBUTION'] = 'YES'
                 end
