@@ -865,7 +865,10 @@ module Pod
           Version.new(library_spec.deployment_target(platform_name) || default)
         end.max
         if platform_name == :ios
-          deployment_target = Version.new('16.6')
+          # Matches the apps' post_install: Openpath's deps stay at 15.0 because
+          # some dependencies declare a very low deployment target.
+          openpath_family = %w[OpenpathMobile AWSCore AWSIoT AWSLogs].include?(specs.first.root.name)
+          deployment_target = Version.new(openpath_family ? '15.0' : '16.6')
         end
         Platform.new(platform_name, deployment_target)
       end

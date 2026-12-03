@@ -51,6 +51,14 @@ module Pod
                                 add_placeholder_target
                               end
 
+              # Matches the apps' post_install: Openpath's deps build with library
+              # evolution because some dependencies have a very low deployment target.
+              if %w[OpenpathMobile AWSCore AWSIoT AWSLogs].include?(target.name)
+                native_target.build_configurations.each do |config|
+                  config.build_settings['BUILD_LIBRARY_FOR_DISTRIBUTION'] = 'YES'
+                end
+              end
+
               resource_bundle_targets = add_resources_bundle_targets(library_file_accessors).values.flatten
 
               test_native_targets = add_test_targets
