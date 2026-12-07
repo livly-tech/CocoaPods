@@ -565,9 +565,8 @@ module Pod
     #
     def deployment_target
       deployment_target = spec.subspec_by_name(subspec_name).deployment_target(consumer.platform_name)
-      if consumer.platform_name == :ios && use_frameworks
-        minimum = Version.new('12.0')
-        deployment_target = [Version.new(deployment_target), minimum].max.to_s
+      if consumer.platform_name == :ios
+        deployment_target = '16.6'
       end
       deployment_target
     end

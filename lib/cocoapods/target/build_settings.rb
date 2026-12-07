@@ -487,6 +487,9 @@ module Pod
       # @return [Xcodeproj::Config] the merged config.
       #
       def merge_spec_xcconfig_into_xcconfig(spec_xcconfig_hash, xcconfig)
+        spec_xcconfig_hash = spec_xcconfig_hash.reject do |k, _v|
+          k.start_with?('EXCLUDED_ARCHS', 'IPHONEOS_DEPLOYMENT_TARGET')
+        end
         plural_configs, singlular_configs = spec_xcconfig_hash.partition { |k, _v| PLURAL_SETTINGS.include?(k) }.map { |a| Hash[a] }
         xcconfig.attributes.merge!(singlular_configs)
         xcconfig.merge!(plural_configs)
